@@ -1,0 +1,211 @@
+{
+  "info": {
+    "name": "Azure Student Records",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "account",
+      "value": "YOUR_STORAGE_ACCOUNT"
+    },
+    {
+      "key": "sas",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Insert student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json;odata=nometadata"
+          },
+          {
+            "key": "x-ms-version",
+            "value": "2019-02-02"
+          },
+          {
+            "key": "Prefer",
+            "value": "return-content"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "https://{{account}}.table.core.windows.net/StudentRecords?{{sas}}",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"PartitionKey\": \"CSE\",\n  \"RowKey\": \"101\",\n  \"Name\": \"Rahul Sharma\",\n  \"Subject\": \"Cloud Computing\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 201\", function () { pm.response.to.have.status(201); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Retrieve student",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json;odata=nometadata"
+          },
+          {
+            "key": "x-ms-version",
+            "value": "2019-02-02"
+          }
+        ],
+        "url": "https://{{account}}.table.core.windows.net/StudentRecords(PartitionKey='CSE',RowKey='101')?{{sas}}",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 List students",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json;odata=nometadata"
+          },
+          {
+            "key": "x-ms-version",
+            "value": "2019-02-02"
+          }
+        ],
+        "url": "https://{{account}}.table.core.windows.net/StudentRecords()?{{sas}}",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Update student (optional extension)",
+      "request": {
+        "method": "MERGE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json;odata=nometadata"
+          },
+          {
+            "key": "x-ms-version",
+            "value": "2019-02-02"
+          },
+          {
+            "key": "If-Match",
+            "value": "*"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "https://{{account}}.table.core.windows.net/StudentRecords(PartitionKey='CSE',RowKey='101')?{{sas}}",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"Subject\": \"Microsoft Azure\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 204\", function () { pm.response.to.have.status(204); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Delete student",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json;odata=nometadata"
+          },
+          {
+            "key": "x-ms-version",
+            "value": "2019-02-02"
+          },
+          {
+            "key": "If-Match",
+            "value": "*"
+          }
+        ],
+        "url": "https://{{account}}.table.core.windows.net/StudentRecords(PartitionKey='CSE',RowKey='101')?{{sas}}",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected HTTP 204\", function () { pm.response.to.have.status(204); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
